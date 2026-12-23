@@ -1,0 +1,49 @@
+# Gradle
+.gradle/
+build/
+
+# Android Studio
+*.iml
+.idea/
+.cxx/
+captures/
+.externalNativeBuild/
+
+# Local config
+local.properties
+google-services.json
+.pico-env.json
+
+# Keystore
+*.jks
+*.keystore
+
+# Local PMX working copy (not for redistribution)
+/FaceLandmarkerApp/src/main/assets/headlab/*.glb
+
+# Build outputs
+*.apk
+*.hprof
+
+# Logs & OS files
+*.log
+.DS_Store
+
+# Python tooling caches
+__pycache__/
+*.py[cod]
+
+# Kotlin compiler session caches
+.kotlin/
+
+# Spotless
+.spotless/
+
+# Agent verification output
+.scratch/
+artifacts/
+/FaceLandmarkerApp/src/main/assets/headlab/rt/
+
+# VibeLab local publishing state and inputs
+.vibelab/
+/assets/

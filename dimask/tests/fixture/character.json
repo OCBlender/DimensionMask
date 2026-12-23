@@ -1,0 +1,92 @@
+{
+ "format": "dimask.character",
+ "version": 1,
+ "id": "sample-vrm1",
+ "name": "Sample",
+ "author": "dimask tests",
+ "license": {
+  "license_url": "https://example.org/licence"
+ },
+ "source": {
+  "file": "one.vrm",
+  "kind": "vrm1",
+  "sha256": "c795772d096923eb300b41b864722992f7b8e60d3c6e2625150d6622270101b9"
+ },
+ "models": {
+  "base": "head.glb",
+  "toon": "toon.glb"
+ },
+ "default_look": "toon",
+ "mapping": "mapping.tsv",
+ "presets": {
+  "blink": {
+   "BlinkL": 1.0
+  },
+  "smile": {
+   "SmileL": 0.85,
+   "SmileR": 0.85,
+   "A": 0.4
+  }
+ },
+ "generator": "dimask 0.1.0",
+ "report": {
+  "style": "basic",
+  "channels": {
+   "BlinkL": "expression blinkLeft",
+   "BlinkR": "expression blinkRight",
+   "SmileL": "morph 口角上げ, left half",
+   "SmileR": "morph 口角上げ, right half",
+   "A": "expression aa",
+   "U": "expression ou",
+   "O": "expression oh",
+   "GazeL": "eye bones",
+   "GazeR": "eye bones",
+   "GazeU": "eye bones",
+   "GazeD": "eye bones"
+  },
+  "hair": "strand bones",
+  "hidden_layers": [],
+  "merged_layers": 0,
+  "align": {
+   "scale": 1.00791,
+   "turned_deg": 0.0,
+   "eyes_from": "eye bones",
+   "eye_half_distance_mm": 30.2,
+   "face_width_mm": 150.0,
+   "size_mm": [
+    191,
+    499,
+    207
+   ],
+   "bounds_mm": [
+    [
+     -95,
+     -370,
+     -127
+    ],
+    [
+     95,
+     129,
+     80
+    ]
+   ]
+  },
+  "stats": {
+   "base": {
+    "nodes": 5,
+    "triangles": 5898,
+    "vertices": 3192,
+    "bytes": 345508
+   },
+   "toon": {
+    "nodes": 8,
+    "triangles": 10981,
+    "vertices": 5783,
+    "bytes": 646380
+   }
+  },
+  "warnings": [
+   "narrow face: enlarged by 1.03 so that it covers a real one"
+  ]
+ }
+}

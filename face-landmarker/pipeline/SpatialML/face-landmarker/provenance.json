@@ -1,0 +1,53 @@
+{
+  "sourceProject": "SecureMR-Unity-Sample-Private-worktrees/dev-pipeline_zoo",
+  "sourceRevision": "57e3a47705688bed5529092a07bfc4c1dceed3e3",
+  "models": {
+    "face_detector.tflite": {
+      "sourcePath": "Assets/MLModels/face_detector.tflite.bytes",
+      "sha256": "328ce1601afbed980a70a30e0fb8eb3982469f05e0191977cdd59917c5e109bd"
+    },
+    "face_landmark_estimation.tflite": {
+      "sourcePath": "Assets/FaceLandmarker/Models/face_landmarks_detector.tflite.bytes",
+      "sha256": "1daa04f631a8592b92cca082240645b8c1cb0b0c1ff7ee9b031fa4fb8842dbc2"
+    },
+    "face_blendshapes.tflite": {
+      "sourcePath": "Assets/FaceLandmarker/Models/face_blendshapes.tflite.bytes",
+      "sha256": "4f36dded049db18d76048567439b2a7f58f1daabc00d78bfe8f3ad396a2d2082"
+    }
+  },
+  "upstreamBundle": {
+    "source": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+    "bundleSha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+    "originalFiles": {
+      "face_detector.tflite.bytes": "b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f",
+      "face_landmarks_detector.tflite.bytes": "c7d54204ce0448474c7f3fa9af494787c0965cbdd6f20fc72867e43046bd43d5",
+      "face_blendshapes.tflite.bytes": "4f36dded049db18d76048567439b2a7f58f1daabc00d78bfe8f3ad396a2d2082"
+    },
+    "files": {
+      "face_detector.tflite.bytes": "b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f",
+      "face_landmarks_detector.tflite.bytes": "1daa04f631a8592b92cca082240645b8c1cb0b0c1ff7ee9b031fa4fb8842dbc2",
+      "face_blendshapes.tflite.bytes": "4f36dded049db18d76048567439b2a7f58f1daabc00d78bfe8f3ad396a2d2082"
+    },
+    "transformations": {
+      "face_landmarks_detector.tflite.bytes": {
+        "normalizedShapeSignatureDimensions": 221,
+        "reason": "SecureMR LiteRT requires fixed tensor shape signatures"
+      }
+    }
+  },
+  "derivedModels": {
+    "face_landmark_cpu_direct.tflite": {
+      "source": "face_landmark_image_preprocessing.tflite (official affine grid and byte rounding), custom Resampler op replaced",
+      "sha256": "f22ab2c587b6bd680e412b2a48f84676ead3c863c8f5c6821681ed3252767ed7",
+      "builder": "HeadLab-0316/tools/build_crop_lean.py <out> flat: builtin ops only; bilinear from four GATHERs on the image declared as [H*W,3] (no RESHAPE copy of the 24 MB image), tent weights give zero outside the image; refuses to write unless bit-identical to face_landmark_cpu.tflite on 312 crops",
+      "replaces": "face_landmark_cpu.tflite stays in the package as the fallback"
+    },
+    "body_segmenter.tflite": {
+      "source": "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite",
+      "license": "Apache-2.0 (MediaPipe)",
+      "sourceSha256": "191ac9529ae506ee0beefa6b2c945a172dab9d07d1e802a290a4e4038226658b",
+      "sha256": "c1432dfde3eb5cb69c7753ac8a688e471aa573bbcdec398f91878c6433d97e74",
+      "builder": "FaceProbe/seg/build_seg.py: fp16 dequantize folded, Convolution2DTransposeBias -> CONV_2D 1x1 + DEPTH_TO_SPACE, 4x4 AVERAGE_POOL_2D to 64x64 body_mask; builtin ops only"
+    }
+  }
+}

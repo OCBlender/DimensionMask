@@ -1,0 +1,60 @@
+# GLB target | response (1/s) | additive source:gain[:offset], !source:gain[:offset] multiplies by (1 - x) | PMX label
+# x = clamp(normalised source - offset) * gain
+# @source  lo  hi  gamma : normalise the raw MediaPipe score, (raw-lo)/(peak-lo) clamped, ^gamma.
+#   peak adapts to the wearer's own maximum between (lo+hi)/2 and hi. Sources without @ stay raw.
+#   0.3.9: raw eyeWide / jawOpen rarely pass ~0.3-0.5, so 0.3.8 never reached the full morph.
+#   0.3.13: ~source restMin restMax full : remove this person's own resting level,
+#   (raw-rest)/(full-rest) clamped. eyeBlink rests at 0.05-0.4 depending on the person, so the
+#   fixed 1.7 gain left the character's eyes half closed on a normally open eye.
+#   0.3.13: eyeLook* normalised like the others; the GLB gaze morph now moves the iris 8 mm (was 4).
+~eyeBlinkLeft	0.03	0.40	0.62
+~eyeBlinkRight	0.03	0.40	0.62
+@eyeLookOutLeft	0.06	0.70	0.9
+@eyeLookOutRight	0.06	0.70	0.9
+@eyeLookInLeft	0.06	0.70	0.9
+@eyeLookInRight	0.06	0.70	0.9
+@eyeLookUpLeft	0.06	0.50	0.9
+@eyeLookUpRight	0.06	0.50	0.9
+@eyeLookDownLeft	0.08	0.70	0.9
+@eyeLookDownRight	0.08	0.70	0.9
+@eyeWideLeft	0.03	0.35	0.8
+@eyeWideRight	0.03	0.35	0.8
+@jawOpen	0.02	0.50	0.75
+@mouthFunnel	0.05	0.50	1.0
+@mouthPucker	0.08	0.65	1.0
+@mouthSmileLeft	0.02	0.60	0.9
+@mouthSmileRight	0.02	0.60	0.9
+@browInnerUp	0.03	0.60	1.0
+@browOuterUpLeft	0.02	0.50	1.0
+@browOuterUpRight	0.02	0.50	1.0
+M39	52	eyeBlinkLeft:1.18:0.08 eyeWideLeft:-0.12	ウィンク
+M40	36	eyeWideLeft:1.0 eyeBlinkLeft:-1.4	びっくり左
+M05	22	browOuterUpLeft:0.86 browInnerUp:0.34 browDownLeft:-0.6	上左
+M01	22	browDownLeft:0.72 browOuterUpLeft:-0.45	下左
+M00	22	browDownLeft:0.36	怒り左
+M04	22	browInnerUp:0.42 browDownLeft:-0.25	悲し左
+M24	22	mouthSmileLeft:1.0 mouthFrownLeft:-0.75	口角上げ左
+M27	22	mouthFrownLeft:0.94 mouthSmileLeft:-0.9	口角下げ左
+M25	22	mouthStretchLeft:0.56 mouthPucker:-0.6	口横広げ左
+M22	22	mouthLeft:0.62 mouthRight:-0.62	口左
+M34	52	eyeBlinkRight:1.18:0.08 eyeWideRight:-0.12	ウィンク右
+M35	36	eyeWideRight:1.0 eyeBlinkRight:-1.4	びっくり右
+M11	22	browOuterUpRight:0.86 browInnerUp:0.34 browDownRight:-0.6	上右
+M07	22	browDownRight:0.72 browOuterUpRight:-0.45	下右
+M06	22	browDownRight:0.36	怒り右
+M10	22	browInnerUp:0.42 browDownRight:-0.25	悲し右
+M18	22	mouthSmileRight:1.0 mouthFrownRight:-0.75	口角上げ右
+M21	22	mouthFrownRight:0.94 mouthSmileRight:-0.9	口角下げ右
+M19	22	mouthStretchRight:0.56 mouthPucker:-0.6	口横広げ右
+M17	22	mouthRight:0.62 mouthLeft:-0.62	口右
+M31	31	jawOpen:1.0 !jawOpen:0.9:0.55 !mouthClose:1 !mouthFunnel:0.68 !mouthPucker:0.75	あ
+M32	31	jawOpen:2.2:0.55 !mouthClose:1 !mouthFunnel:0.68 !mouthPucker:0.75	□
+M30	31	jawOpen:1.3:0.55 !mouthClose:1	口下
+M15	29	mouthPucker:0.9 !mouthClose:0.76	う
+M14	29	mouthFunnel:0.95 !mouthClose:1 !mouthPucker:0.85	お
+M28	29	mouthStretchLeft:0.18 mouthStretchRight:0.18 !mouthClose:1 !mouthPucker:1	い
+M38	22	cheekSquintLeft:0.2 cheekSquintRight:0.2	下眼上
+GazeL	25	eyeLookOutLeft:0.58 eyeLookInRight:0.58 eyeLookInLeft:-0.52 eyeLookOutRight:-0.52 !eyeBlinkLeft:0.9:0.25 !eyeBlinkRight:0.9:0.25	GazeL
+GazeR	25	eyeLookInLeft:0.58 eyeLookOutRight:0.58 eyeLookOutLeft:-0.52 eyeLookInRight:-0.52 !eyeBlinkLeft:0.9:0.25 !eyeBlinkRight:0.9:0.25	GazeR
+GazeU	25	eyeLookUpLeft:0.58 eyeLookUpRight:0.58 eyeLookDownLeft:-0.52 eyeLookDownRight:-0.52 !eyeBlinkLeft:0.9:0.25 !eyeBlinkRight:0.9:0.25	GazeU
+GazeD	25	eyeLookDownLeft:0.58 eyeLookDownRight:0.58 eyeLookUpLeft:-0.52 eyeLookUpRight:-0.52 !eyeBlinkLeft:0.9:0.25 !eyeBlinkRight:0.9:0.25	GazeD
