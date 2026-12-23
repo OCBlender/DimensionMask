@@ -29,7 +29,7 @@ app:
 version:
   name: V1.0.0
   notes: "首个版本。新增角色包运行时加载和「角色」管理页，可导入、切换、删除自己的 VRM / PMX / GLB 角色；新增 dimask 电脑端命令行、角色包格式和给 AI 助手用的 skill；支持实时贴合、表情与视线同步、头发摆动和卡通描边外观；每个角色单独保存贴合微调。"
-  contact_email: ""
+  contact_email: "ozest@qq.com"
   review_notes: ""
 
 build:
