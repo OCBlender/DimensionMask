@@ -18,8 +18,6 @@ google-services.json
 *.jks
 *.keystore
 
-# Local PMX working copy (not for redistribution)
-/FaceLandmarkerApp/src/main/assets/headlab/*.glb
 
 # Build outputs
 *.apk
@@ -42,7 +40,6 @@ __pycache__/
 # Agent verification output
 .scratch/
 artifacts/
-/FaceLandmarkerApp/src/main/assets/headlab/rt/
 
 # VibeLab local publishing state and inputs
 .vibelab/
